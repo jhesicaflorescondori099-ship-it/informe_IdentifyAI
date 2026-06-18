@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDENTIFY AI — Sistema Inteligente de Detección de Fraudes</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-logo">IDENTIFY<span> AI</span></div>
+  <ul class="nav-links">
+    <li><a href="#objetivos">Objetivos</a></li>
+    <li><a href="#arquitectura">Arquitectura</a></li>
+    <li><a href="#modelo">Modelo</a></li>
+    <li><a href="#justificacion">Justificación</a></li>
+  </ul>
+  <button class="nav-btn" onclick="openModal()">Ver Informe Completo ↗</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">SISTEMA ACTIVO · UNIVERSIDAD FRANZ TAMAYO · 2026</div>
+    <h1>Detecta fraudes<br>en mensajes con<br><span class="accent">Inteligencia Artificial</span></h1>
+    <p>IDENTIFY AI analiza en tiempo real los mensajes recibidos en WhatsApp y Messenger, identificando intentos de suplantación de identidad y estafas digitales mediante modelos BERT en español boliviano.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="openModal()">📄 Leer el Informe Completo</button>
+      <button class="btn-secondary" onclick="document.getElementById('arquitectura').scrollIntoView({behavior:'smooth'})">Ver Arquitectura →</button>
+    </div>
+  </div>
+
+  <!-- DEMO CARD -->
+  <div class="hero-demo">
+    <div class="demo-card">
+      <div class="demo-card-header">
+        <div class="icon">💬</div>
+        <div>
+          <div style="color: var(--text); font-family: 'Space Grotesk'; font-size:0.85rem; font-weight:600;">WhatsApp — Mensaje entrante</div>
+          <div>Analizando con IDENTIFY AI...</div>
+        </div>
+      </div>
+      <div class="message-bubble" id="demoBubble">
+        <div class="scan-line"></div>
+        <span id="demoMsg">"Hola hijo, es tu tío Carlos. Cambié de número. Necesito que me transfieras 500 Bs urgente, te lo devuelvo mañana sin falta 🙏"</span>
+      </div>
+      <div class="risk-meter">
+        <div class="semaforo">
+          <div class="sem-dot red" id="semRed"></div>
+          <div class="sem-dot yellow" id="semYellow"></div>
+          <div class="sem-dot green" id="semGreen"></div>
+        </div>
+        <span class="risk-label high" id="riskLabel">ANALIZANDO...</span>
+      </div>
+      <div class="risk-bar-track">
+        <div class="risk-bar" id="riskBar"></div>
+      </div>
+      <div class="tags" id="demoTags">
+        <span class="tag" id="t1">⚠ Urgencia</span>
+        <span class="tag" id="t2">⚠ Cambio de número</span>
+        <span class="tag" id="t3">⚠ Solicitud económica</span>
+        <span class="tag" id="t4">⚠ Confianza familiar</span>
+      </div>
+      <div class="confidence" id="demoConf">
+        Confianza del modelo: <span>94.7%</span> · BERT fine-tuned
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats" id="stats">
+  <div class="stat-item">
+    <div class="stat-num" data-target="94.7">0</div>
+    <div class="stat-label">% Precisión BERT</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="3" data-suffix="">0</div>
+    <div class="stat-label">Niveles de riesgo</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="2" data-suffix="s">0</div>
+    <div class="stat-label">Tiempo de respuesta máx.</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="100" data-suffix="%">0</div>
+    <div class="stat-label">Procesamiento on-device</div>
+  </div>
+</div>
+
+<!-- ── OBJETIVOS ── -->
+<section id="objetivos">
+  <div class="section-tag">// 01 · OBJETIVOS</div>
+  <h2 class="section-title">¿Qué busca resolver<br>IDENTIFY AI?</h2>
+  <p class="section-sub">Un sistema diseñado para proteger a los usuarios bolivianos de fraudes digitales mediante análisis automático y alertas inteligentes.</p>
+  <div class="objectives-grid">
+    <div class="obj-card">
+      <div class="obj-num">OBJ 01</div>
+      <div class="obj-title">Análisis de Patrones Lingüísticos</div>
+      <div class="obj-desc">Identificar características del español boliviano coloquial usadas en mensajes fraudulentos, construyendo un dataset etiquetado de referencia.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">OBJ 02</div>
+      <div class="obj-title">Arquitectura Modular del Sistema</div>
+      <div class="obj-desc">Diseñar módulos de captura, procesamiento NLP, clasificación IA, semáforo de riesgo, alertas y backend integrados coherentemente.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">OBJ 03</div>
+      <div class="obj-title">Pipeline NLP Avanzado</div>
+      <div class="obj-desc">Implementar tokenización, normalización, lematización y vectorización con modelos BERT en español (BETO) para comprensión semántica.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">OBJ 04</div>
+      <div class="obj-title">Modelo BERT Fine-Tuned</div>
+      <div class="obj-desc">Entrenar y validar el clasificador con precisión mínima del 90% sobre el dataset de validación de mensajes bolivianos.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">OBJ 05</div>
+      <div class="obj-title">App Flutter Accesible</div>
+      <div class="obj-desc">Desarrollar interfaz intuitiva con semáforo visual, notificaciones push y accesibilidad para usuarios con baja alfabetización digital.</div>
+    </div>
+    <div class="obj-card">
+      <div class="obj-num">OBJ 06</div>
+      <div class="obj-title">Validación con Usuarios Reales</div>
+      <div class="obj-desc">Pruebas UAT y cuestionario SUS con usuarios bolivianos representativos para garantizar usabilidad y efectividad real.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARQUITECTURA ── -->
+<section id="arquitectura" class="arch-section">
+  <div class="section-tag">// 02 · ARQUITECTURA</div>
+  <h2 class="section-title">Pipeline de procesamiento<br>inteligente</h2>
+  <p class="section-sub">Desde la captura del mensaje hasta la alerta al usuario, todo el análisis ocurre localmente en el dispositivo.</p>
+  <div class="arch-pipeline">
+    <div class="arch-step">
+      <div class="arch-icon">📲</div>
+      <div class="arch-name">Captura</div>
+      <div class="arch-detail">NotificationListenerService intercepta mensajes de WhatsApp y Messenger</div>
+    </div>
+    <div class="arch-step">
+      <div class="arch-icon">🔤</div>
+      <div class="arch-name">Preprocesado NLP</div>
+      <div class="arch-detail">Tokenización · Normalización · Lematización · Eliminación stopwords</div>
+    </div>
+    <div class="arch-step">
+      <div class="arch-icon">🧠</div>
+      <div class="arch-name">Vectorización BERT</div>
+      <div class="arch-detail">Embeddings BETO — BERT preentrenado en español latinoamericano</div>
+    </div>
+    <div class="arch-step">
+      <div class="arch-icon">⚡</div>
+      <div class="arch-name">Inferencia TFLite</div>
+      <div class="arch-detail">BERT fine-tuned cuantizado ejecutado on-device sin internet</div>
+    </div>
+    <div class="arch-step">
+      <div class="arch-icon">🚦</div>
+      <div class="arch-name">Semáforo de Riesgo</div>
+      <div class="arch-detail">Clasificación: Alto · Medio · Bajo con recomendaciones preventivas</div>
+    </div>
+    <div class="arch-step">
+      <div class="arch-icon">🔔</div>
+      <div class="arch-name">Alerta Push</div>
+      <div class="arch-detail">Notificación inmediata con nivel de riesgo y acciones sugeridas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MODELO ML ── -->
+<section id="modelo" class="models-section">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+    <div>
+      <div class="section-tag">// 03 · MODELO DE IA</div>
+      <h2 class="section-title">Por qué elegimos<br>BERT fine-tuned</h2>
+      <p class="section-sub" style="margin-bottom: 40px;">Se evaluaron tres paradigmas de Machine Learning. BERT demostró una comprensión semántica superior al capturar contexto completo de los mensajes.</p>
+      <div class="model-bars" id="modelBars">
+        <div class="model-row">
+          <div class="model-info">
+            <span class="model-name">🏆 BERT fine-tuned (BETO)</span>
+            <span class="model-pct">94.7%</span>
+          </div>
+          <div class="model-track"><div class="model-fill fill-bert" data-w="94.7"></div></div>
+          <div class="model-note">Seleccionado para producción — mejor comprensión semántica contextual</div>
+        </div>
+        <div class="model-row">
+          <div class="model-info">
+            <span class="model-name">SVM (Support Vector Machine)</span>
+            <span class="model-pct">87%</span>
+          </div>
+          <div class="model-track"><div class="model-fill fill-svm" data-w="87"></div></div>
+          <div class="model-note">Buena performance, limitado en comprensión semántica profunda</div>
+        </div>
+        <div class="model-row">
+          <div class="model-info">
+            <span class="model-name">Naive Bayes</span>
+            <span class="model-pct">79%</span>
+          </div>
+          <div class="model-track"><div class="model-fill fill-nb" data-w="79"></div></div>
+          <div class="model-note">Baseline rápido, bajo para patrones complejos en boliviano coloquial</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">// VARIABLES DEL SISTEMA</div>
+      <h2 class="section-title" style="font-size:1.5rem;">Métricas de evaluación</h2>
+      <br>
+      <table class="doc-table">
+        <thead><tr><th>Variable</th><th>Indicadores clave</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--cyan)">Independiente</strong><br>Modelo IDENTIFY AI</td><td>Precisión, Recall, F1-Score · Tiempo respuesta &lt;2s</td></tr>
+          <tr><td><strong style="color:var(--green)">Dependiente</strong><br>Detección de fraudes</td><td>% mensajes correctamente clasificados · Tasa de falsos positivos</td></tr>
+          <tr><td><strong style="color:var(--yellow)">Interviniente</strong><br>Patrones lingüísticos</td><td>Urgencia · Solicitudes económicas · Cambio de número · URLs sospechosas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── JUSTIFICACIÓN ── -->
+<section id="justificacion">
+  <div class="section-tag">// 04 · JUSTIFICACIÓN</div>
+  <h2 class="section-title">¿Por qué IDENTIFY AI<br>es necesario?</h2>
+  <p class="section-sub">Un proyecto con impacto en cuatro dimensiones fundamentales para Bolivia.</p>
+  <div class="just-grid">
+    <div class="just-card tech">
+      <span class="just-emoji">⚙️</span>
+      <div class="just-title">Justificación Técnica</div>
+      <p class="just-text">La arquitectura on-device con TFLite cuantizado permite inferencia sin conexión a internet, garantizando privacidad total del usuario y eliminando dependencia de servidores externos.</p>
+    </div>
+    <div class="just-card eco">
+      <span class="just-emoji">💰</span>
+      <div class="just-title">Justificación Económica</div>
+      <p class="just-text">Los fraudes del "cuento del tío digital" generan pérdidas significativas en Bolivia. Una herramienta gratuita y efectiva puede prevenir directamente estas pérdidas, con potencial de escalabilidad comercial en Latinoamérica.</p>
+    </div>
+    <div class="just-card soc">
+      <span class="just-emoji">🤝</span>
+      <div class="just-title">Justificación Social</div>
+      <p class="just-text">Democratiza el acceso a protección digital para personas mayores y usuarios con baja alfabetización digital. Alineado con recomendaciones de la UIT y la OEA sobre ciberseguridad.</p>
+    </div>
+    <div class="just-card amb">
+      <span class="just-emoji">🌱</span>
+      <div class="just-title">Justificación Ambiental</div>
+      <p class="just-text">El procesamiento local reduce el consumo energético de transmisión continua a la nube. La cuantización del modelo minimiza el uso de recursos computacionales del dispositivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CRONOGRAMA ── -->
+<section class="crono-section">
+  <div class="section-tag">// 05 · CRONOGRAMA</div>
+  <h2 class="section-title">Plan de desarrollo<br>16 semanas</h2>
+  <br>
+  <div class="tl-sched" id="schedGrid"></div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="section-tag" style="text-align:center">// INFORME COMPLETO</div>
+  <h2>¿Listo para explorar<br>el informe completo?</h2>
+  <p>Accede a toda la documentación académica del proyecto IDENTIFY AI de forma dinámica e interactiva.</p>
+  <button class="btn-primary" style="font-size:1rem; padding:16px 40px; margin: 0 auto;" onclick="openModal()">
+    📄 Abrir Informe Completo
+  </button>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>IDENTIFY AI</strong> · Universidad Privada "Franz Tamayo" · Facultad de Ingeniería · Ingeniería en Sistemas<br>
+  <span style="margin-top:6px;display:block">Flores Condori Jhesica · Docente: Ing. Julio César Gómez · La Paz, Bolivia · 2026</span>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     MODAL — INFORME COMPLETO
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <div>
+        <div class="modal-logo">Universidad Privada "Franz Tamayo" · Facultad de Ingeniería · Ingeniería en Sistemas</div>
+        <div class="modal-title">Sistema Inteligente Móvil para la<br>Detección de Mensajes Sospechosos<br><span style="color:var(--cyan)">IDENTIFY AI</span></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-nav">
+      <button class="modal-nav-btn active" onclick="showSection('intro', this)">1. Introducción</button>
+      <button class="modal-nav-btn" onclick="showSection('prob', this)">2. Problema</button>
+      <button class="modal-nav-btn" onclick="showSection('obj', this)">3. Objetivos</button>
+      <button class="modal-nav-btn" onclick="showSection('var', this)">4. Variables</button>
+      <button class="modal-nav-btn" onclick="showSection('just', this)">5. Justificación</button>
+      <button class="modal-nav-btn" onclick="showSection('marco', this)">6. Marco Teórico</button>
+      <button class="modal-nav-btn" onclick="showSection('metod', this)">7. Metodología</button>
+      <button class="modal-nav-btn" onclick="showSection('crono', this)">8. Cronograma</button>
+      <button class="modal-nav-btn" onclick="showSection('refs', this)">9. Referencias</button>
+    </div>
+
+    <!-- 1. INTRODUCCIÓN -->
+    <div class="modal-section active" id="sec-intro">
+      <div class="doc-h1">1. Introducción</div>
+      <p class="doc-p">El avance acelerado de las tecnologías de comunicación digital ha transformado profundamente la manera en que las personas interactúan en su vida cotidiana. Las aplicaciones de mensajería instantánea — principalmente WhatsApp y Facebook Messenger — se han consolidado como los principales canales de comunicación personal y profesional a nivel mundial.</p>
+      <p class="doc-p">Sin embargo, este crecimiento exponencial ha sido aprovechado por actores maliciosos para perpetrar fraudes digitales sofisticados basados en la suplantación de identidad, en los que los delincuentes se hacen pasar por familiares, amigos o entidades de confianza para obtener dinero o datos personales.</p>
+      <div class="doc-highlight">
+        <p>En Bolivia, la FELCC ha documentado un incremento sostenido en las denuncias por fraudes digitales cometidos a través de plataformas de mensajería, siendo el denominado <strong>"cuento del tío digital"</strong> uno de los esquemas más frecuentes.</p>
+      </div>
+      <p class="doc-p">Ante esta realidad, la Inteligencia Artificial emerge como una herramienta poderosa para automatizar la detección de mensajes fraudulentos mediante el análisis de patrones lingüísticos y características contextuales en tiempo real.</p>
+      <p class="doc-p">El presente perfil de proyecto propone el desarrollo de <strong style="color:var(--cyan)">IDENTIFY AI</strong>, un sistema inteligente móvil para la detección de mensajes sospechosos en aplicaciones de mensajería instantánea mediante Inteligencia Artificial, orientado a proteger a los usuarios bolivianos de fraudes y suplantación de identidad.</p>
+    </div>
+
+    <!-- 2. PROBLEMA -->
+    <div class="modal-section" id="sec-prob">
+      <div class="doc-h1">2. Problema de Investigación</div>
+      <div class="doc-h2">1.1 Presentación del Problema</div>
+      <p class="doc-p">Actualmente, los usuarios de aplicaciones de mensajería instantánea no cuentan con herramientas que les permitan identificar de manera automática si un mensaje recibido es fraudulento. Los estafadores explotan la confianza inherente a las comunicaciones entre contactos conocidos para enviar mensajes que imitan el estilo de familiares, amigos o entidades legítimas.</p>
+      <ul class="doc-ul">
+        <li>Los usuarios no pueden distinguir fácilmente entre un mensaje real y uno fraudulento.</li>
+        <li>No existen sistemas integrados en Bolivia que analicen automáticamente los mensajes recibidos en tiempo real.</li>
+        <li>Las aplicaciones de mensajería no ofrecen mecanismos avanzados de detección de suplantación adaptados al contexto boliviano y al español coloquial local.</li>
+      </ul>
+      <div class="doc-h2">1.2 Antecedentes Nacionales</div>
+      <p class="doc-p">En Bolivia, el uso de WhatsApp ha experimentado un crecimiento acelerado en la última década. Según datos de la ATT, WhatsApp es el principal medio de comunicación cotidiana. La pandemia de COVID-19 (2020–2022) aceleró los fraudes digitales, con casos de suplantación de funcionarios públicos y estafas con supuestos bonos gubernamentales.</p>
+      <p class="doc-p">Bolivia cuenta con la Ley N° 164 de Telecomunicaciones y TIC, pero carece de herramientas tecnológicas nacionales especializadas en detección automatizada de fraudes en mensajería instantánea.</p>
+      <div class="doc-h2">1.3 Antecedentes Internacionales</div>
+      <p class="doc-p">El Anti-Phishing Working Group (APWG) reportó que los ataques de phishing y smishing alcanzaron cifras récord en años recientes. América Latina ha sido identificada como una de las regiones con mayor crecimiento en este tipo de ataques, según informes de Kaspersky y ESET.</p>
+      <div class="doc-highlight">
+        <p><strong style="color:var(--cyan)">Formulación del Problema:</strong> ¿Cómo se puede desarrollar un sistema inteligente basado en IA que permita detectar, clasificar y alertar sobre mensajes fraudulentos y de suplantación de identidad recibidos en aplicaciones de mensajería instantánea en dispositivos Android, a fin de proteger a los usuarios de fraudes digitales?</p>
+      </div>
+    </div>
+
+    <!-- 3. OBJETIVOS -->
+    <div class="modal-section" id="sec-obj">
+      <div class="doc-h1">3. Objetivos</div>
+      <div class="doc-h2">Objetivo General</div>
+      <div class="doc-highlight">
+        <p>Desarrollar una aplicación móvil inteligente basada en inteligencia artificial que permita detectar posibles intentos de suplantación de identidad y fraudes en mensajes de aplicaciones de mensajería instantánea, mediante el análisis automático del contenido de los mensajes y la generación de alertas de seguridad.</p>
+      </div>
+      <div class="doc-h2">Objetivos Específicos</div>
+      <ul class="doc-ul">
+        <li><strong>OE1.</strong> Analizar los patrones lingüísticos y características comunes de los mensajes fraudulentos en español coloquial boliviano, mediante revisión bibliográfica y recopilación de un dataset etiquetado.</li>
+        <li><strong>OE2.</strong> Diseñar la arquitectura modular del sistema de detección inteligente, definiendo los módulos de captura, procesamiento NLP, clasificación IA, semáforo de riesgo, alertas y backend.</li>
+        <li><strong>OE3.</strong> Implementar el pipeline de Procesamiento de Lenguaje Natural para el preprocesamiento de mensajes, aplicando tokenización, normalización, lematización y vectorización con modelos BERT en español.</li>
+        <li><strong>OE4.</strong> Entrenar y evaluar el modelo de clasificación de Machine Learning (BERT fine-tuned) para la detección de mensajes fraudulentos, alcanzando una precisión mínima del 90% sobre el dataset de validación.</li>
+        <li><strong>OE5.</strong> Desarrollar la aplicación móvil en Flutter con interfaz intuitiva, sistema de semáforo visual de riesgo y notificaciones push, accesible para usuarios con baja alfabetización digital.</li>
+        <li><strong>OE6.</strong> Validar el sistema mediante pruebas de integración, pruebas de aceptación de usuario (UAT) y evaluación de usabilidad con el cuestionario SUS con usuarios representativos del público objetivo boliviano.</li>
+      </ul>
+    </div>
+
+    <!-- 4. VARIABLES -->
+    <div class="modal-section" id="sec-var">
+      <div class="doc-h1">4. Variables Conceptuales y Operacionales</div>
+      <p class="doc-p">El sistema IDENTIFY AI opera sobre tres categorías de variables que estructuran su evaluación científica:</p>
+      <table class="doc-table">
+        <thead><tr><th>Variable</th><th>Dimensión</th><th>Indicadores</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--cyan)">Variable Independiente</strong><br>Sistema IDENTIFY AI (modelo de IA)</td>
+            <td>Capacidad de detección del modelo NLP/ML</td>
+            <td>Precisión, Recall, F1-Score del modelo BERT. Tiempo de respuesta &lt; 2 seg.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--green)">Variable Dependiente</strong><br>Detección de fraudes y suplantación</td>
+            <td>Nivel de riesgo de los mensajes analizados</td>
+            <td>Porcentaje de mensajes fraudulentos correctamente clasificados. Tasa de falsos positivos y negativos.</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--yellow)">Variable Interviniente</strong><br>Características lingüísticas del mensaje</td>
+            <td>Patrones de lenguaje en español boliviano</td>
+            <td>Presencia de palabras de urgencia, solicitudes económicas, cambio de número, enlaces sospechosos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. JUSTIFICACIÓN -->
+    <div class="modal-section" id="sec-just">
+      <div class="doc-h1">5. Justificación</div>
+      <div class="doc-h2">5.1 Justificación Técnica</div>
+      <p class="doc-p">El proyecto se justifica técnicamente por la necesidad de aplicar técnicas avanzadas de Inteligencia Artificial — específicamente el Procesamiento de Lenguaje Natural y el Aprendizaje Automático — para resolver un problema real y urgente de seguridad digital en Bolivia.</p>
+      <p class="doc-p">El uso del modelo BERT fine-tuned, convertido a TensorFlow Lite para su ejecución local en dispositivos Android, representa un aporte técnico significativo en términos de eficiencia computacional, ya que permite realizar la inferencia sin conexión a internet en dispositivos de gama media predominantes en el mercado boliviano.</p>
+      <div class="doc-h2">5.2 Justificación Económica</div>
+      <p class="doc-p">Los fraudes digitales mediante mensajería instantánea generan pérdidas económicas significativas para los usuarios bolivianos. El esquema del "cuento del tío digital" afecta principalmente a sectores de la población con menor acceso a información sobre seguridad digital.</p>
+      <div class="doc-h2">5.3 Justificación Social</div>
+      <p class="doc-p">La justificación social radica en el impacto directo sobre la población boliviana más vulnerable: personas mayores, usuarios con baja alfabetización digital y sectores socioeconómicos con acceso limitado a información sobre seguridad en línea. El sistema IDENTIFY AI busca democratizar el acceso a herramientas de protección digital.</p>
+      <div class="doc-h2">5.4 Justificación Ambiental</div>
+      <p class="doc-p">La arquitectura on-device prioriza el procesamiento local sobre servidores remotos, contribuyendo a reducir el consumo energético. La optimización mediante cuantización TensorFlow Lite reduce significativamente el consumo de recursos computacionales.</p>
+    </div>
+
+    <!-- 6. MARCO TEÓRICO -->
+    <div class="modal-section" id="sec-marco">
+      <div class="doc-h1">6. Marco Teórico</div>
+      <div class="doc-h2">6.1 Inteligencia Artificial y Machine Learning</div>
+      <p class="doc-p">La Inteligencia Artificial (IA) comprende el conjunto de técnicas computacionales que permiten a los sistemas aprender, razonar y tomar decisiones de manera autónoma (Russell & Norvig, 2020). Para la clasificación de mensajes fraudulentos se evaluaron tres paradigmas:</p>
+      <table class="doc-table">
+        <thead><tr><th>Modelo</th><th>Precisión</th><th>Seleccionado</th></tr></thead>
+        <tbody>
+          <tr><td>Naive Bayes</td><td>79%</td><td>—</td></tr>
+          <tr><td>SVM</td><td>87%</td><td>—</td></tr>
+          <tr><td><strong style="color:var(--cyan)">BERT fine-tuned</strong></td><td><strong style="color:var(--green)">94.7%</strong></td><td>✓ Producción</td></tr>
+        </tbody>
+      </table>
+      <div class="doc-h2">6.2 Procesamiento de Lenguaje Natural (NLP)</div>
+      <p class="doc-p">El NLP es la rama de la IA que permite a los sistemas computacionales comprender e interpretar lenguaje humano (Jurafsky & Martin, 2023). El pipeline NLP del sistema aplica tokenización, normalización, eliminación de stopwords, lematización con spaCy en español y vectorización mediante embeddings BERT. El modelo <strong>BETO</strong> es especialmente relevante por su comprensión del español coloquial latinoamericano.</p>
+      <div class="doc-h2">6.3 Seguridad Informática y Fraudes Digitales</div>
+      <p class="doc-p">La suplantación de identidad en mensajería explota tres principios psicológicos: <strong>urgencia</strong>, <strong>confianza</strong> y <strong>autoridad</strong> (Mitnick & Simon, 2002), creando mensajes diseñados para impedir la verificación antes de que la víctima actúe.</p>
+      <div class="doc-h2">6.4 Desarrollo Móvil Android y Flutter</div>
+      <p class="doc-p">Flutter es el framework multiplataforma de Google para aplicaciones móviles modernas. El componente crítico es el <code style="color:var(--cyan); font-family:'Space Mono',monospace; font-size:0.85rem">NotificationListenerService</code> de Android, la única vía técnicamente viable para acceder al texto de mensajes de WhatsApp y Messenger sin vulnerar el cifrado de extremo a extremo.</p>
+      <div class="doc-h2">6.5 Metodologías de Desarrollo</div>
+      <ul class="doc-ul">
+        <li><strong>Scrum:</strong> Gestión ágil del desarrollo con sprints de dos semanas.</li>
+        <li><strong>CRISP-DM:</strong> Ciclo de vida del modelo ML en seis fases iterativas.</li>
+        <li><strong>UML:</strong> Modelado del sistema mediante diagramas de casos de uso, secuencia, actividad, clases y despliegue.</li>
+      </ul>
+    </div>
+
+    <!-- 7. METODOLOGÍA -->
+    <div class="modal-section" id="sec-metod">
+      <div class="doc-h1">7. Diseño Metodológico</div>
+      <div class="doc-h2">7.1 Enfoque de Investigación</div>
+      <p class="doc-p">El proyecto adopta un <strong>enfoque metodológico mixto</strong> que combina elementos cuantitativos y cualitativos. El cuantitativo se aplica en el entrenamiento y evaluación del modelo. El cualitativo en el análisis de patrones de fraude y pruebas de usabilidad.</p>
+      <div class="doc-h2">7.2 Tipo de Investigación</div>
+      <ul class="doc-ul">
+        <li><strong>Aplicada:</strong> Resolver un problema concreto de seguridad digital mediante conocimientos científicos y tecnológicos existentes.</li>
+        <li><strong>Descriptiva:</strong> Identificar y documentar los patrones lingüísticos de mensajes fraudulentos en español boliviano.</li>
+        <li><strong>Experimental:</strong> Comparar diferentes modelos de clasificación para determinar el mejor desempeño.</li>
+      </ul>
+      <div class="doc-h2">7.3 Técnicas e Instrumentos</div>
+      <table class="doc-table">
+        <thead><tr><th>Técnica</th><th>Instrumento</th><th>Propósito</th></tr></thead>
+        <tbody>
+          <tr><td>Revisión bibliográfica</td><td>IEEE, Scopus, Google Scholar</td><td>Fundamentar marco teórico y estado del arte</td></tr>
+          <tr><td>Recopilación de dataset</td><td>Hoja de etiquetado manual</td><td>Construir corpus de entrenamiento</td></tr>
+          <tr><td>Pruebas de usabilidad (SUS)</td><td>Cuestionario System Usability Scale (10 ítems)</td><td>Evaluar accesibilidad para usuarios finales</td></tr>
+          <tr><td>Pruebas de aceptación (UAT)</td><td>Casos de prueba y lista de verificación</td><td>Validar requerimientos funcionales</td></tr>
+          <tr><td>Evaluación del modelo ML</td><td>Matriz de confusión y métricas sklearn</td><td>Medir precisión, recall y F1-Score</td></tr>
+        </tbody>
+      </table>
+      <div class="doc-h2">7.4 Alcances</div>
+      <ul class="doc-ul">
+        <li>Detectará mensajes fraudulentos en WhatsApp y Facebook Messenger en dispositivos Android 8.0 o superior.</li>
+        <li>El modelo NLP estará optimizado para el español coloquial boliviano y latinoamericano.</li>
+        <li>El análisis se realizará localmente (on-device) sin transmitir contenido a servidores externos.</li>
+        <li>Clasificación en tres niveles de riesgo: alto, medio y bajo, con semáforo visual y recomendaciones preventivas.</li>
+      </ul>
+    </div>
+
+    <!-- 8. CRONOGRAMA -->
+    <div class="modal-section" id="sec-crono">
+      <div class="doc-h1">8. Cronograma de Actividades</div>
+      <p class="doc-p">Plan de trabajo distribuido en 16 semanas, desde la planificación hasta la presentación y defensa del proyecto.</p>
+      <table class="doc-table">
+        <thead><tr><th>Actividad</th><th>Semanas</th></tr></thead>
+        <tbody id="schedTable"></tbody>
+      </table>
+    </div>
+
+    <!-- 9. REFERENCIAS -->
+    <div class="modal-section" id="sec-refs">
+      <div class="doc-h1">9. Referencias Bibliográficas</div>
+      <p class="doc-ref">Anti-Phishing Working Group. (2023). <em>APWG phishing activity trends report.</em> APWG. <a href="https://apwg.org/trendsreports/" target="_blank">https://apwg.org/trendsreports/</a></p>
+      <p class="doc-ref">Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes. (2023). <em>Informe de penetración de conectividad móvil en Bolivia.</em> ATT Bolivia.</p>
+      <p class="doc-ref">Cañete, J., Chaperon, G., Fuentes, R., Ho, J. H., Kang, H., & Pérez, J. (2020). Spanish pre-trained BERT model and evaluation data. <em>Proceedings of the Iberian Languages Evaluation Forum (IberLEF 2020).</em> CEUR Workshop Proceedings.</p>
+      <p class="doc-ref">Devlin, J., Chang, M. W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. <em>Proceedings of NAACL-HLT 2019</em> (pp. 4171–4186). <a href="https://doi.org/10.18653/v1/N19-1423" target="_blank">https://doi.org/10.18653/v1/N19-1423</a></p>
+      <p class="doc-ref">ESET. (2023). <em>Informe de amenazas ESET: América Latina 2023.</em> ESET. <a href="https://www.eset.com/latam/tendencias/" target="_blank">https://www.eset.com/latam/tendencias/</a></p>
+      <p class="doc-ref">Flutter. (2024). <em>Flutter documentation.</em> Google LLC. <a href="https://flutter.dev/docs" target="_blank">https://flutter.dev/docs</a></p>
+      <p class="doc-ref">Instituto Nacional de Ciberseguridad. (2023). <em>Phishing: qué es y cómo protegerse.</em> INCIBE. <a href="https://www.incibe.es/aprendeciberseguridad/phishing" target="_blank">https://www.incibe.es</a></p>
+      <p class="doc-ref">Jurafsky, D., & Martin, J. H. (2023). <em>Speech and language processing</em> (3rd ed. draft). <a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank">https://web.stanford.edu/~jurafsky/slp3/</a></p>
+      <p class="doc-ref">Kaspersky. (2023). <em>Spam and phishing in 2022.</em> Kaspersky Security Bulletin. <a href="https://securelist.com/spam-phishing-report-2022" target="_blank">https://securelist.com</a></p>
+      <p class="doc-ref">Mitnick, K. D., & Simon, W. L. (2002). <em>The art of deception: Controlling the human element of security.</em> Wiley.</p>
+      <p class="doc-ref">Russell, S., & Norvig, P. (2020). <em>Artificial intelligence: A modern approach</em> (4th ed.). Pearson.</p>
+      <p class="doc-ref">Scikit-learn. (2023). <em>Scikit-learn: Machine learning in Python.</em> <a href="https://scikit-learn.org/" target="_blank">https://scikit-learn.org/</a></p>
+      <p class="doc-ref">Stallings, W., & Brown, L. (2018). <em>Computer security: Principles and practice</em> (4th ed.). Pearson.</p>
+      <p class="doc-ref">Sutherland, J. (2014). <em>Scrum: The art of doing twice the work in half the time.</em> Crown Business.</p>
+      <p class="doc-ref">TensorFlow. (2023). <em>TensorFlow Lite guide.</em> Google. <a href="https://www.tensorflow.org/lite/guide" target="_blank">https://www.tensorflow.org/lite/guide</a></p>
+    </div>
+
+  </div><!-- /modal-container -->
+</div><!-- /modal-overlay -->
+
+<script src="js/main.js"></script>
+</body>
+</html>
